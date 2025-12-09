@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Smart Waste MVC</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Dustbins</h1>
+        <a th:href="@{/logout}" class="logout">Logout</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Location</th>
+            <th>Level (%)</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bin : ${dustbins}">
+            <td th:text="${bin.id}"></td>
+            <td th:text="${bin.location}"></td>
+            <td th:text="${bin.currentLevel}"></td>
+            <td th:text="${bin.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+

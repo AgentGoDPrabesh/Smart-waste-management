@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Smart Waste MVC</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Create Account</h1>
+
+    <div th:if="${error}" class="alert error" th:text="${error}"></div>
+    <div th:if="${success}" class="alert success" th:text="${success}"></div>
+
+    <form th:action="@{/register}" th:object="${form}" method="post">
+        <div class="field">
+            <label>Name</label>
+            <input type="text" th:field="*{name}" required>
+            <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" required>
+            <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+        <div class="field">
+            <label>Password</label>
+            <input type="password" th:field="*{password}" required>
+            <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+        </div>
+        <div class="field">
+            <label>Role</label>
+            <select th:field="*{role}">
+                <option th:value="${T(com.wastemanagement.mvc.entity.User.Role).ADMIN}">Admin</option>
+                <option th:value="${T(com.wastemanagement.mvc.entity.User.Role).CITY_MANAGER}">City Manager</option>
+                <option th:value="${T(com.wastemanagement.mvc.entity.User.Role).GARBAGE_COLLECTOR}">Garbage Collector</option>
+            </select>
+        </div>
+        <div class="actions">
+            <button type="submit">Register</button>
+            <a th:href="@{/login}">Back to login</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+
