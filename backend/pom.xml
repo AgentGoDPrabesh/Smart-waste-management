@@ -56,6 +56,14 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- PostgreSQL Driver (optional - use via profile or env) -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.6.0</version>
+            <scope>runtime</scope>
+        </dependency>
+
 
         <!-- JWT -->
         <dependency>
